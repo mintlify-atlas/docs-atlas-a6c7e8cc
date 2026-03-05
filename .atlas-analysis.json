@@ -1,0 +1,56 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Go Calc",
+  "projectDescription": "A Go library providing basic arithmetic operations for practicing Go development",
+  "theme": "mint",
+  "primaryColor": "#00ADD8",
+  "lightColor": "#5DC9E2",
+  "darkColor": "#007D9C",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Library Reference",
+        "pages": [
+          "api/math-operations",
+          "api/utilities"
+        ]
+      },
+      {
+        "group": "Development",
+        "pages": [
+          "development/building",
+          "development/testing",
+          "development/docker"
+        ]
+      },
+      {
+        "group": "Examples",
+        "pages": [
+          "examples/basic-usage",
+          "examples/advanced-usage"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Basic arithmetic operations (add, subtract, multiply, divide)",
+    "Simple and easy-to-use API",
+    "Comprehensive test coverage",
+    "Docker support with multi-stage builds",
+    "CI/CD examples with Jenkins"
+  ],
+  "publicApiSurface": [
+    "lib.Sumar(x int, y int) int",
+    "lib.Restar(x int, y int) int",
+    "lib.Multiplicar(x int, y int) int",
+    "lib.Dividir(x int, y int) int",
+    "lib.PrintHola()"
+  ]
+}
