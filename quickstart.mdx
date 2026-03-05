@@ -1,80 +1,134 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Get started with Go Calc in minutes"
 ---
 
-## Get started in three steps
+Get up and running with Go Calc in your Go project.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Install Go Calc">
+    Add Go Calc to your project using `go get`:
 
-### Step 1: Set up your local environment
+    ```bash
+    go get github.com/mario21ic/go-calc
+    ```
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Note>
+      Go Calc requires Go 1.17 or later.
+    </Note>
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Import the library">
+    Create a new Go file and import the Go Calc library:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```go main.go
+    package main
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    import (
+        "fmt"
+        "github.com/mario21ic/go-calc/lib"
+    )
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    func main() {
+        // Your code here
+    }
+    ```
+  </Step>
 
-### Step 3: Go live
+  <Step title="Use the arithmetic functions">
+    Start using Go Calc's functions in your code:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```go main.go
+    package main
 
-## Next steps
+    import (
+        "fmt"
+        "github.com/mario21ic/go-calc/lib"
+    )
 
-Now that you have your docs running, explore these key features:
+    func main() {
+        fmt.Println("### Go Calc ###")
+        lib.PrintHola()
+
+        a := 6
+        b := 3
+
+        suma := lib.Sumar(a, b)
+        fmt.Println("suma: ", suma)
+
+        resta := lib.Restar(a, b)
+        fmt.Println("resta: ", resta)
+
+        multi := lib.Multiplicar(a, b)
+        fmt.Println("multiplicacion: ", multi)
+
+        div := lib.Dividir(a, b)
+        fmt.Println("division: ", div)
+    }
+    ```
+
+    Run your program:
+
+    ```bash
+    go run main.go
+    ```
+  </Step>
+</Steps>
+
+## Expected Output
+
+When you run the program above, you should see:
+
+```
+### Go Calc ###
+Hola, Modules! This is ./lib speaking!
+suma:  9
+resta:  3
+multiplicacion:  18
+division:  2
+```
+
+## Available Functions
+
+Go Calc provides the following arithmetic functions:
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `Sumar` | `func Sumar(x int, y int) int` | Adds two integers |
+| `Restar` | `func Restar(x int, y int) int` | Subtracts y from x |
+| `Multiplicar` | `func Multiplicar(x int, y int) int` | Multiplies two integers |
+| `Dividir` | `func Dividir(x int, y int) int` | Divides x by y (integer division) |
+| `PrintHola` | `func PrintHola()` | Prints a greeting message |
+
+## Next Steps
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card
+    title="Math Operations"
+    icon="calculator"
+    href="/api/math-operations"
+  >
+    Explore all arithmetic functions in detail
+  </Card>
+  <Card
+    title="Examples"
+    icon="code"
+    href="/examples/basic-usage"
+  >
+    See more usage examples and patterns
+  </Card>
+  <Card
+    title="Testing"
+    icon="vial"
+    href="/development/testing"
+  >
+    Learn how to test code using Go Calc
+  </Card>
+  <Card
+    title="Docker"
+    icon="docker"
+    href="/development/docker"
+  >
+    Containerize your Go Calc applications
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

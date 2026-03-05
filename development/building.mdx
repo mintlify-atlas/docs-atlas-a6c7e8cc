@@ -1,0 +1,139 @@
+---
+title: "Building Go Calc"
+description: "Learn how to build Go Calc from source"
+---
+
+## Prerequisites
+
+Before building Go Calc, ensure you have the following installed:
+
+- **Go 1.17** or higher (as specified in `go.mod`)
+- **Git** for cloning the repository
+- **Make** for running build commands
+
+## Building from Source
+
+<Steps>
+  <Step title="Install Dependencies">
+    Download all Go module dependencies:
+
+    ```bash
+    make deps
+    ```
+
+    This runs `go mod download` to fetch all required packages.
+  </Step>
+
+  <Step title="Run Linter">
+    Before building, it's recommended to lint your code:
+
+    ```bash
+    make lint
+    ```
+
+    This executes `go vet ./` to check for common Go code issues.
+  </Step>
+
+  <Step title="Build the Binary">
+    Build the Go Calc executable:
+
+    ```bash
+    make build
+    ```
+
+    This runs the `build.sh` script which compiles the application with the following settings:
+
+    ```bash
+    CGO_ENABLED=0 go build \
+        -installsuffix 'static' \
+        -o ./build/go-calc main.go
+    ```
+
+    <Note>
+      The `CGO_ENABLED=0` flag creates a statically linked binary that doesn't depend on system libraries, making it portable across different systems.
+    </Note>
+  </Step>
+
+  <Step title="Verify the Build">
+    The compiled binary will be located at:
+
+    ```bash
+    ./build/go-calc
+    ```
+
+    You can run it directly:
+
+    ```bash
+    ./build/go-calc
+    ```
+  </Step>
+</Steps>
+
+## Build Commands Reference
+
+### Manual Build
+
+If you prefer to build without Make, you can run the build script directly:
+
+```bash
+./build.sh
+```
+
+### Clean Build Artifacts
+
+To remove previously built binaries:
+
+```bash
+ make clean
+```
+
+This removes all files in the `./build/` directory.
+
+### Complete Build Pipeline
+
+To run the entire build pipeline (clean, lint, test, build, and docker):
+
+```bash
+make all
+```
+
+## Build Output
+
+The build process creates a single binary file:
+
+- **Location**: `./build/go-calc`
+- **Type**: Statically linked executable
+- **Size**: Typically a few MB (depending on Go version)
+
+<Tip>
+  The static binary can be deployed to any Linux system without requiring Go or additional dependencies to be installed.
+</Tip>
+
+## Troubleshooting
+
+### Missing Dependencies
+
+If you encounter missing package errors, ensure dependencies are installed:
+
+```bash
+go mod download
+go mod verify
+```
+
+### Build Permissions
+
+If the build scripts aren't executable, make them executable:
+
+```bash
+chmod +x build.sh
+```
+
+### Go Version Mismatch
+
+Verify your Go version matches the requirements:
+
+```bash
+go version
+```
+
+Expected output: `go version go1.17` or higher.

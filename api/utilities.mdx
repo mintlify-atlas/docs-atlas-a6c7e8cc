@@ -1,0 +1,55 @@
+---
+title: 'Utility Functions'
+description: 'Helper and utility functions provided by the go-calc library'
+---
+
+The go-calc library includes utility functions for common operations beyond basic math.
+
+## PrintHola
+
+Prints a greeting message to standard output. This function demonstrates the library's module structure and provides a simple way to verify the library is loaded correctly.
+
+```go
+func PrintHola()
+```
+
+**Parameters:** None
+
+**Returns:** None (void function)
+
+**Output:** Prints `"Hola, Modules! This is ./lib speaking!"` to stdout
+
+### Example
+
+```go
+import (
+    "fmt"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+func main() {
+    fmt.Println("### Go Calc ###")
+    lib.PrintHola()
+}
+```
+
+### Output
+
+```
+### Go Calc ###
+Hola, Modules! This is ./lib speaking!
+```
+
+<Note>
+  This function is primarily used for demonstration and testing purposes. It's a simple way to verify that the library is properly imported and accessible in your project.
+</Note>
+
+## Usage in Your Project
+
+To use any utility functions from the go-calc library, import it in your Go code:
+
+```go
+import "github.com/mario21ic/go-calc/lib"
+```
+
+All utility functions are exported (capitalized) and can be called directly from the `lib` package.

@@ -1,0 +1,152 @@
+---
+title: 'Math Operations'
+description: 'Core mathematical operations provided by the go-calc library'
+---
+
+The go-calc library provides four basic mathematical operations for integer arithmetic. All functions are part of the `lib` package.
+
+## Sumar
+
+Adds two integers and returns their sum.
+
+```go
+func Sumar(x int, y int) int
+```
+
+<ParamField path="x" type="int" required>
+  The first integer to add
+</ParamField>
+
+<ParamField path="y" type="int" required>
+  The second integer to add
+</ParamField>
+
+**Returns:** `int` - The sum of x and y
+
+### Example
+
+```go
+import "github.com/mario21ic/go-calc/lib"
+
+a := 6
+b := 3
+suma := lib.Sumar(a, b)
+fmt.Println("suma: ", suma) // Output: suma: 9
+```
+
+### Test Examples
+
+```go
+// Basic test
+result := lib.Sumar(6, 3)
+// result: 9
+
+// Works with negative numbers
+result := lib.Sumar(-2, 2)
+// result: 0
+
+// Works with zero
+result := lib.Sumar(0, 3)
+// result: 3
+```
+
+---
+
+## Restar
+
+Subtracts the second integer from the first and returns the result.
+
+```go
+func Restar(x int, y int) int
+```
+
+<ParamField path="x" type="int" required>
+  The integer to subtract from
+</ParamField>
+
+<ParamField path="y" type="int" required>
+  The integer to subtract
+</ParamField>
+
+**Returns:** `int` - The difference of x minus y
+
+### Example
+
+```go
+import "github.com/mario21ic/go-calc/lib"
+
+a := 6
+b := 3
+resta := lib.Restar(a, b)
+fmt.Println("resta: ", resta) // Output: resta: 3
+```
+
+---
+
+## Multiplicar
+
+Multiplies two integers and returns their product.
+
+```go
+func Multiplicar(x int, y int) int
+```
+
+<ParamField path="x" type="int" required>
+  The first integer to multiply
+</ParamField>
+
+<ParamField path="y" type="int" required>
+  The second integer to multiply
+</ParamField>
+
+**Returns:** `int` - The product of x and y
+
+### Example
+
+```go
+import "github.com/mario21ic/go-calc/lib"
+
+a := 6
+b := 3
+multi := lib.Multiplicar(a, b)
+fmt.Println("multiplicacion: ", multi) // Output: multiplicacion: 18
+```
+
+---
+
+## Dividir
+
+Divides the first integer by the second and returns the quotient (integer division).
+
+```go
+func Dividir(x int, y int) int
+```
+
+<ParamField path="x" type="int" required>
+  The dividend (number to be divided)
+</ParamField>
+
+<ParamField path="y" type="int" required>
+  The divisor (number to divide by)
+</ParamField>
+
+**Returns:** `int` - The quotient of x divided by y (integer division)
+
+<Warning>
+  **Division by Zero:** This function performs integer division without error handling. Passing `0` as the second parameter will cause a runtime panic. Always ensure the divisor is not zero before calling this function.
+</Warning>
+
+### Example
+
+```go
+import "github.com/mario21ic/go-calc/lib"
+
+a := 6
+b := 3
+div := lib.Dividir(a, b)
+fmt.Println("division: ", div) // Output: division: 2
+```
+
+<Note>
+  Integer division in Go truncates towards zero. For example, `7 / 2` returns `3`, not `3.5`.
+</Note>

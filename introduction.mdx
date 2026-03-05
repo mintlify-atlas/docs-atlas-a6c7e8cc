@@ -1,0 +1,69 @@
+---
+title: "Introduction"
+description: "Learn about Go Calc, an educational Go library for basic arithmetic operations"
+---
+
+## What is Go Calc?
+
+Go Calc is an educational Go library designed for practicing Go modules and basic arithmetic operations. It provides simple, easy-to-use functions for common mathematical calculations.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Basic Arithmetic" icon="calculator">
+    Perform addition, subtraction, multiplication, and division operations
+  </Card>
+  <Card title="Simple API" icon="code">
+    Clean and intuitive function signatures that are easy to learn
+  </Card>
+  <Card title="Go Modules" icon="box">
+    Built with Go modules for easy dependency management
+  </Card>
+  <Card title="Educational" icon="graduation-cap">
+    Perfect for learning Go package structure and module usage
+  </Card>
+</CardGroup>
+
+## Quick Example
+
+Here's a simple example of using Go Calc in your project:
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+func main() {
+    a := 6
+    b := 3
+    
+    suma := lib.Sumar(a, b)
+    fmt.Println("suma:", suma)  // Output: suma: 9
+    
+    resta := lib.Restar(a, b)
+    fmt.Println("resta:", resta)  // Output: resta: 3
+}
+```
+
+## Why Go Calc?
+
+Go Calc was created as a practice project for:
+- Understanding Go module structure
+- Learning package organization
+- Practicing basic Go programming concepts
+- Exploring CI/CD workflows with Go projects
+
+<Note>
+  Go Calc provides integer-based arithmetic operations. Division operations use integer division.
+</Note>
+
+## Next Steps
+
+Ready to get started? Follow our quickstart guide to install and use Go Calc in your project.
+
+<Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+  Install Go Calc and create your first program
+</Card>

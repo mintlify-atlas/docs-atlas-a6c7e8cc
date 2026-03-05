@@ -1,0 +1,221 @@
+---
+title: "Docker Support"
+description: "Building and running Go Calc in Docker containers"
+---
+
+## Overview
+
+Go Calc includes Docker support with multi-stage builds for creating minimal, secure container images. The default Dockerfile uses Alpine Linux and produces a final image based on `scratch` for maximum efficiency.
+
+## Building the Docker Image
+
+<Steps>
+  <Step title="Build with Make">
+    The simplest way to build the Docker image:
+
+    ```bash
+    make docker
+    ```
+
+    This executes the `docker-build.sh` script which builds the image with the `latest` tag.
+  </Step>
+
+  <Step title="Build with Custom Tag">
+    To specify a custom tag:
+
+    ```bash
+    ./docker-build.sh v1.0.0
+    ```
+
+    The script accepts a tag name as the first argument:
+
+    ```bash docker-build.sh
+    #!/bin/bash
+    tag="latest"
+    if [ ! -z "$1" ]; then
+        tag=$1
+    fi
+    docker build -t mario21ic/go-calc:$tag .
+    ```
+  </Step>
+
+  <Step title="Build Directly with Docker">
+    You can also build directly using docker:
+
+    ```bash
+    docker build -t mario21ic/go-calc:latest .
+    ```
+  </Step>
+</Steps>
+
+## Multi-Stage Dockerfile
+
+The default `Dockerfile` uses a multi-stage build process for optimal image size and security:
+
+```dockerfile Dockerfile
+# Building
+FROM golang:1.17-alpine AS builder
+RUN apk --update --no-cache add git gcc make bash
+WORKDIR /app
+
+COPY ./ ./
+
+# deps
+RUN make deps
+
+# lint
+RUN make lint
+
+# tests
+RUN make tests
+
+# build
+RUN make build
+
+# Runtime 
+FROM scratch
+COPY --from=builder /app/build/go-calc /go-calc
+ENTRYPOINT ["/go-calc"]
+```
+
+<Note>
+  The multi-stage build separates the build environment from the runtime environment. The final image contains only the compiled binary, resulting in a minimal image size.
+</Note>
+
+### Build Stages Explained
+
+**Stage 1: Builder**
+- Base: `golang:1.17-alpine`
+- Installs build dependencies (git, gcc, make, bash)
+- Runs the complete build pipeline:
+  - Dependencies installation
+  - Code linting
+  - Test execution
+  - Binary compilation
+
+**Stage 2: Runtime**
+- Base: `scratch` (empty image)
+- Contains only the statically-linked `go-calc` binary
+- Minimal attack surface and smallest possible image size
+
+## Running the Container
+
+Once the image is built, you can run Go Calc in a container:
+
+```bash
+docker run mario21ic/go-calc:latest
+```
+
+### Interactive Mode
+
+If Go Calc accepts input, run it interactively:
+
+```bash
+docker run -it mario21ic/go-calc:latest
+```
+
+### With Arguments
+
+Pass arguments to the go-calc binary:
+
+```bash
+docker run mario21ic/go-calc:latest [arguments]
+```
+
+## Alternative Dockerfiles
+
+Go Calc includes several alternative Dockerfile configurations for different use cases:
+
+### Wolfi-Based Image
+
+Build using Chainguard's Wolfi OS for enhanced security:
+
+```bash
+docker build -t mario21ic/go-calc:wolfi -f Dockerfile_wolfi .
+```
+
+The `Dockerfile_wolfi` uses Chainguard images:
+
+```dockerfile Dockerfile_wolfi
+FROM cgr.dev/chainguard/go AS builder
+WORKDIR /app
+COPY ./ ./
+
+RUN CGO_ENABLED=0 go build \
+    -installsuffix 'static' \
+    -o ./build/go-calc main.go
+
+FROM cgr.dev/chainguard/static
+COPY --from=builder /app/build/go-calc /go-calc
+ENTRYPOINT ["/go-calc"]
+```
+
+<Tip>
+  Chainguard images are minimal, distroless images with reduced CVE exposure. They're ideal for security-conscious deployments.
+</Tip>
+
+### Available Dockerfile Variants
+
+- `Dockerfile` - Standard Alpine-based build with full pipeline
+- `Dockerfile_wolfi` - Chainguard Wolfi OS-based build
+- `Dockerfile_build` - Custom build configuration
+- `Dockerfile_Sin_Tasks` - Build without task runner
+- `Dockerfile_Sin_Makefile` - Direct build without Makefile
+
+## Image Size Optimization
+
+The multi-stage build dramatically reduces image size:
+
+| Stage | Size |
+|-------|------|
+| Builder image | ~300-400 MB |
+| Final image (scratch) | ~5-10 MB |
+
+<Note>
+  The final image is over 97% smaller than the build image because it only contains the statically-linked binary.
+</Note>
+
+## Docker in CI/CD
+
+The Dockerfile is designed to fail fast if tests fail:
+
+```bash
+# Build will fail if any step fails
+RUN make lint   # Fails on linting errors
+RUN make tests  # Fails on test failures
+RUN make build  # Fails on build errors
+```
+
+This ensures that only tested, validated code makes it into the final image.
+
+## Best Practices
+
+<Steps>
+  <Step title="Use Multi-Stage Builds">
+    Always use multi-stage builds to keep runtime images minimal.
+  </Step>
+
+  <Step title="Run Tests in Docker">
+    Run tests during image build to ensure container consistency.
+  </Step>
+
+  <Step title="Tag Images Properly">
+    Use semantic versioning for production images:
+
+    ```bash
+    ./docker-build.sh v1.2.3
+    ```
+  </Step>
+
+  <Step title="Scan for Vulnerabilities">
+    Regularly scan images for security issues:
+
+    ```bash
+    docker scan mario21ic/go-calc:latest
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  The `scratch` base image has no shell or debugging tools. For debugging, consider using a minimal Alpine-based runtime image instead.
+</Warning>

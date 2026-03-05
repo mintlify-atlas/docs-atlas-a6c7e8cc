@@ -1,0 +1,195 @@
+---
+title: "Basic Usage"
+description: "Simple examples of using Go Calc functions"
+---
+
+## Getting Started
+
+The Go Calc library provides simple mathematical operations. Here's how to import and use it in your Go code:
+
+```go
+import (
+    "fmt"
+    "github.com/mario21ic/go-calc/lib"
+)
+```
+
+## Hello World
+
+Start by using the `PrintHola()` function to verify the library is working:
+
+```go
+package main
+
+import (
+    "github.com/mario21ic/go-calc/lib"
+)
+
+func main() {
+    lib.PrintHola()
+}
+```
+
+**Output:**
+```
+Hola, Modules! This is ./lib speaking!
+```
+
+## Basic Operations
+
+All mathematical functions take two integers and return an integer result. Here are examples of each operation:
+
+<Tabs>
+  <Tab title="Addition">
+    ```go
+    package main
+
+    import (
+        "fmt"
+        "github.com/mario21ic/go-calc/lib"
+    )
+
+    func main() {
+        a := 6
+        b := 3
+        
+        suma := lib.Sumar(a, b)
+        fmt.Println("suma: ", suma)
+    }
+    ```
+    
+    **Output:**
+    ```
+    suma:  9
+    ```
+  </Tab>
+  
+  <Tab title="Subtraction">
+    ```go
+    package main
+
+    import (
+        "fmt"
+        "github.com/mario21ic/go-calc/lib"
+    )
+
+    func main() {
+        a := 6
+        b := 3
+        
+        resta := lib.Restar(a, b)
+        fmt.Println("resta: ", resta)
+    }
+    ```
+    
+    **Output:**
+    ```
+    resta:  3
+    ```
+  </Tab>
+  
+  <Tab title="Multiplication">
+    ```go
+    package main
+
+    import (
+        "fmt"
+        "github.com/mario21ic/go-calc/lib"
+    )
+
+    func main() {
+        a := 6
+        b := 3
+        
+        multi := lib.Multiplicar(a, b)
+        fmt.Println("multiplicacion: ", multi)
+    }
+    ```
+    
+    **Output:**
+    ```
+    multiplicacion:  18
+    ```
+  </Tab>
+  
+  <Tab title="Division">
+    ```go
+    package main
+
+    import (
+        "fmt"
+        "github.com/mario21ic/go-calc/lib"
+    )
+
+    func main() {
+        a := 6
+        b := 3
+        
+        div := lib.Dividir(a, b)
+        fmt.Println("division: ", div)
+    }
+    ```
+    
+    **Output:**
+    ```
+    division:  2
+    ```
+    
+    <Warning>
+      Division by zero will cause a runtime panic. See [Advanced Usage](/examples/advanced-usage) for error handling strategies.
+    </Warning>
+  </Tab>
+</Tabs>
+
+## Complete Example
+
+Here's a complete working example that uses all the available functions:
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+func main() {
+    fmt.Println("### Go Calc ###")
+    lib.PrintHola()
+
+    a := 6
+    b := 3
+
+    suma := lib.Sumar(a, b)
+    fmt.Println("suma: ", suma)
+
+    resta := lib.Restar(a, b)
+    fmt.Println("resta: ", resta)
+
+    multi := lib.Multiplicar(a, b)
+    fmt.Println("multiplicacion: ", multi)
+
+    div := lib.Dividir(a, b)
+    fmt.Println("division: ", div)
+}
+```
+
+**Output:**
+```
+### Go Calc ###
+Hola, Modules! This is ./lib speaking!
+suma:  9
+resta:  3
+multiplicacion:  18
+division:  2
+```
+
+<Tip>
+  All functions accept and return `int` types. Make sure your variables are of the correct type to avoid compilation errors.
+</Tip>
+
+## Next Steps
+
+- Learn about [Advanced Usage](/examples/advanced-usage) patterns
+- See the [Math Operations API](/api/math-operations) for detailed function documentation
+- Check out the [Testing Guide](/development/testing) for writing tests

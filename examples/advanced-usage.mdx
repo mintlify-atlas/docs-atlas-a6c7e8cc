@@ -1,0 +1,393 @@
+---
+title: "Advanced Usage"
+description: "Advanced patterns, testing strategies, and real-world usage of Go Calc"
+---
+
+## Table-Driven Testing
+
+The recommended way to test multiple cases is using Go's table-driven testing pattern. This approach from the Go Calc test suite shows how to test multiple scenarios efficiently:
+
+```go
+package lib
+
+import (
+    "fmt"
+    "testing"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+func TestSumarVarios(t *testing.T) {
+    var tests = []struct {
+        a int
+        b int
+        want int
+    }{
+        {0, 3, 3},
+        {2, 3, 5},
+        {-2, 2, 0},
+    }
+    for _, tt := range tests {
+        testname := fmt.Sprintf("a: %d b: %d", tt.a, tt.b)
+        t.Run(testname, func(t *testing.T) {
+            ans := lib.Sumar(tt.a, tt.b)
+            if ans != tt.want {
+                t.Errorf("got %d, want %d", ans, tt.want)
+            }
+        })
+    }
+}
+```
+
+<Accordion title="Why use table-driven tests?">
+  Table-driven tests provide several benefits:
+  
+  - **Scalability**: Easy to add new test cases by adding rows to the table
+  - **Readability**: All test cases are clearly visible in one place
+  - **Maintainability**: Changes to test logic only need to be made once
+  - **Clear output**: Each subtest has a descriptive name showing the inputs
+  
+  This pattern is considered a Go best practice and is used throughout the standard library.
+</Accordion>
+
+## Testing All Operations
+
+<CodeGroup>
+
+```go main_test.go
+package lib
+
+import (
+    "testing"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+func TestSumar(t *testing.T) {
+    result := lib.Sumar(6, 3)
+    expected := 9
+
+    if result != expected {
+        t.Errorf("expected '%d' but got '%d'", expected, result)
+    }
+}
+
+func TestRestar(t *testing.T) {
+    result := lib.Restar(6, 3)
+    expected := 3
+
+    if result != expected {
+        t.Errorf("expected '%d' but got '%d'", expected, result)
+    }
+}
+
+func TestMultiplicar(t *testing.T) {
+    result := lib.Multiplicar(6, 3)
+    expected := 18
+
+    if result != expected {
+        t.Errorf("expected '%d' but got '%d'", expected, result)
+    }
+}
+
+func TestDividir(t *testing.T) {
+    result := lib.Dividir(6, 3)
+    expected := 2
+
+    if result != expected {
+        t.Errorf("expected '%d' but got '%d'", expected, result)
+    }
+}
+```
+
+```bash Run Tests
+go test -v ./lib
+```
+
+</CodeGroup>
+
+## Combining Multiple Operations
+
+You can combine multiple operations to create more complex calculations:
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+func main() {
+    // Calculate: (6 + 3) * (6 - 3) / 2
+    a := 6
+    b := 3
+    
+    suma := lib.Sumar(a, b)        // 9
+    resta := lib.Restar(a, b)      // 3
+    multi := lib.Multiplicar(suma, resta)  // 27
+    result := lib.Dividir(multi, 2)        // 13
+    
+    fmt.Println("Result:", result)
+}
+```
+
+<Tip>
+  Store intermediate results in variables to make your calculations clearer and easier to debug.
+</Tip>
+
+## Building a Calculator CLI
+
+Here's a real-world example of using Go Calc to build a simple command-line calculator:
+
+<CodeGroup>
+
+```go main.go
+package main
+
+import (
+    "fmt"
+    "os"
+    "strconv"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+func main() {
+    if len(os.Args) != 4 {
+        fmt.Println("Usage: calculator <num1> <operation> <num2>")
+        fmt.Println("Operations: +, -, *, /")
+        os.Exit(1)
+    }
+
+    a, err := strconv.Atoi(os.Args[1])
+    if err != nil {
+        fmt.Println("Error: First argument must be a number")
+        os.Exit(1)
+    }
+
+    operation := os.Args[2]
+
+    b, err := strconv.Atoi(os.Args[3])
+    if err != nil {
+        fmt.Println("Error: Third argument must be a number")
+        os.Exit(1)
+    }
+
+    var result int
+    switch operation {
+    case "+":
+        result = lib.Sumar(a, b)
+    case "-":
+        result = lib.Restar(a, b)
+    case "*":
+        result = lib.Multiplicar(a, b)
+    case "/":
+        if b == 0 {
+            fmt.Println("Error: Cannot divide by zero")
+            os.Exit(1)
+        }
+        result = lib.Dividir(a, b)
+    default:
+        fmt.Println("Error: Unknown operation. Use +, -, *, or /")
+        os.Exit(1)
+    }
+
+    fmt.Printf("%d %s %d = %d\n", a, operation, b, result)
+}
+```
+
+```bash Usage
+# Build the calculator
+go build -o calculator main.go
+
+# Run calculations
+./calculator 6 + 3
+# Output: 6 + 3 = 9
+
+./calculator 6 - 3
+# Output: 6 - 3 = 3
+
+./calculator 6 \* 3
+# Output: 6 * 3 = 18
+
+./calculator 6 / 3
+# Output: 6 / 3 = 2
+```
+
+</CodeGroup>
+
+## Error Handling Considerations
+
+<Accordion title="Division by Zero">
+  The `Dividir` function performs integer division. Dividing by zero will cause a runtime panic:
+  
+  ```go
+  // This will panic!
+  result := lib.Dividir(10, 0)
+  ```
+  
+  **Safe division wrapper:**
+  ```go
+  func SafeDividir(a, b int) (int, error) {
+      if b == 0 {
+          return 0, fmt.Errorf("cannot divide by zero")
+      }
+      return lib.Dividir(a, b), nil
+  }
+  
+  // Usage
+  result, err := SafeDividir(10, 0)
+  if err != nil {
+      fmt.Println("Error:", err)
+      return
+  }
+  fmt.Println("Result:", result)
+  ```
+</Accordion>
+
+<Accordion title="Integer Division Behavior">
+  The `Dividir` function performs integer division, which truncates toward zero:
+  
+  ```go
+  result1 := lib.Dividir(7, 2)   // Result: 3 (not 3.5)
+  result2 := lib.Dividir(10, 3)  // Result: 3 (not 3.333...)
+  result3 := lib.Dividir(-7, 2)  // Result: -3 (not -3.5)
+  ```
+  
+  If you need floating-point division, convert to `float64` first:
+  ```go
+  a := 7
+  b := 2
+  result := float64(a) / float64(b)  // 3.5
+  ```
+</Accordion>
+
+<Accordion title="Integer Overflow">
+  All functions use Go's `int` type, which can overflow on very large numbers:
+  
+  ```go
+  import "math"
+  
+  // This could overflow
+  result := lib.Multiplicar(math.MaxInt/2, 3)
+  ```
+  
+  For large number calculations, consider using `math/big` package or checking bounds before operations.
+</Accordion>
+
+## Integration Patterns
+
+### Using with Custom Functions
+
+You can easily extend Go Calc with your own functions:
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+// Custom function using Go Calc operations
+func Cuadrado(x int) int {
+    return lib.Multiplicar(x, x)
+}
+
+// Calculate average using Go Calc
+func Average(a, b int) int {
+    suma := lib.Sumar(a, b)
+    return lib.Dividir(suma, 2)
+}
+
+func main() {
+    a := 6
+    
+    square := Cuadrado(a)
+    fmt.Println("cuadrado:", square)
+    
+    avg := Average(6, 10)
+    fmt.Println("average:", avg)
+}
+```
+
+### Using in Web Applications
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "strconv"
+    "github.com/mario21ic/go-calc/lib"
+)
+
+type CalculateRequest struct {
+    A         int    `json:"a"`
+    B         int    `json:"b"`
+    Operation string `json:"operation"`
+}
+
+type CalculateResponse struct {
+    Result int    `json:"result"`
+    Error  string `json:"error,omitempty"`
+}
+
+func calculateHandler(w http.ResponseWriter, r *http.Request) {
+    if r.Method != http.MethodPost {
+        http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+        return
+    }
+
+    var req CalculateRequest
+    if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+        http.Error(w, err.Error(), http.StatusBadRequest)
+        return
+    }
+
+    var result int
+    var response CalculateResponse
+
+    switch req.Operation {
+    case "add":
+        result = lib.Sumar(req.A, req.B)
+    case "subtract":
+        result = lib.Restar(req.A, req.B)
+    case "multiply":
+        result = lib.Multiplicar(req.A, req.B)
+    case "divide":
+        if req.B == 0 {
+            response.Error = "cannot divide by zero"
+            w.Header().Set("Content-Type", "application/json")
+            json.NewEncoder(w).Encode(response)
+            return
+        }
+        result = lib.Dividir(req.A, req.B)
+    default:
+        response.Error = "unknown operation"
+        w.Header().Set("Content-Type", "application/json")
+        json.NewEncoder(w).Encode(response)
+        return
+    }
+
+    response.Result = result
+    w.Header().Set("Content-Type", "application/json")
+    json.NewEncoder(w).Encode(response)
+}
+
+func main() {
+    http.HandleFunc("/calculate", calculateHandler)
+    fmt.Println("Server running on :8080")
+    http.ListenAndServe(":8080", nil)
+}
+```
+
+<Note>
+  These advanced patterns demonstrate how Go Calc can be integrated into larger applications while maintaining clean, testable code.
+</Note>
+
+## Next Steps
+
+- Review the [Math Operations API](/api/math-operations) for complete function signatures
+- Learn about [Testing strategies](/development/testing)
+- Check out [Basic Usage](/examples/basic-usage) for simpler examples
